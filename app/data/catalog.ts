@@ -5,6 +5,7 @@ export const CATEGORY_ORDER = [
   "Card Holders",
   "Accessories",
 ];
+export const ACCESSORIES_CATEGORY_NAME = "Accessories";
 
 export function sortCategories(names: string[]): string[] {
   return [...names].sort((a, b) => {

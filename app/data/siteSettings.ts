@@ -15,6 +15,14 @@ import {
 
 export interface SiteSettings {
   bannerText: string;
+  homeOffer: {
+    enabled: boolean;
+    eyebrow: string;
+    title: string;
+    description: string;
+    imageUrl: string;
+    imageAlt: string;
+  };
   heroTagline: string;
   heroTitle1: string;
   heroTitle2: string;
@@ -74,6 +82,14 @@ export interface SiteSettings {
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   bannerText: "Premium leather goods • Worldwide delivery • Shipping charge confirmed before payment • Dispatch within 24 hours",
+  homeOffer: {
+    enabled: false,
+    eyebrow: "A special offer",
+    title: "A little something extra",
+    description: "Discover a featured offer from UM-AREX Leather.",
+    imageUrl: "",
+    imageAlt: "UM-AREX Leather featured offer",
+  },
   heroTagline: "The Art of Leather Craft",
   heroTitle1: "CRAFTED",
   heroTitle2: "FOR",

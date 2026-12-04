@@ -28,6 +28,7 @@ type SaveStatus = "idle" | "saving" | "saved" | "error" | "local";
 type Notice = { type: "success" | "error" | "info"; text: string } | null;
 const PAGE_LABELS = {
   home: "Homepage extras",
+  accessories: "Accessories page",
   about: "About page",
   faq: "FAQ page",
   privacy: "Privacy policy",
@@ -80,7 +81,7 @@ const pageMeta: Record<Tab, { eyebrow: string; title: string; description: strin
   showcase: { eyebrow: "Leather catalog", title: "Product Showcase", description: "Choose featured, new, and best-seller wallets and accessories, and arrange the featured collection." },
   shared: { eyebrow: "Website content", title: "Brand, navigation & SEO", description: "Control the leather brand name, logos, navigation labels, footer labels, links, and search metadata." },
   pageLayouts: { eyebrow: "Website content", title: "Page layouts", description: "Reorder sections on every public page and resize cards, forms, policy boxes, and other panels." },
-  pages: { eyebrow: "Website content", title: "Pages & policies", description: "Edit homepage extras, About, FAQ, policies, leather content, search messages, and product-page defaults." },
+  pages: { eyebrow: "Website content", title: "Pages & policies", description: "Edit homepage extras and offer, Accessories, About, FAQ, policies, leather content, search messages, and product-page defaults." },
   trackOrder: { eyebrow: "Website content", title: "Track order page", description: "Edit the tracking form, delivery journey, support messages, and WhatsApp request flow." },
   commerce: { eyebrow: "International sales", title: "Delivery, countries & currency", description: "Configure delivery, enabled countries, currencies, exchange rates, and the international pricing margin." },
   navbar: { eyebrow: "Website content", title: "Header & announcement", description: "Update the announcement message displayed above the leather storefront navigation." },
@@ -1291,6 +1292,31 @@ export default function AdminPage() {
                   </div>
                   {selectedPage === "home" ? (
                     <div className="space-y-7">
+                      <div className="space-y-5 rounded-xl border border-brand-gold/20 bg-brand-gold/[0.04] p-5">
+                        <div>
+                          <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-gold">Top homepage offer</h3>
+                          <p className="mt-2 text-[11px] leading-5 text-brand-cream-muted">Show a featured image and short message above the homepage hero.</p>
+                        </div>
+                        <label data-admin-field="settings.homeOffer.enabled" className="flex cursor-pointer items-start gap-3 rounded-xl border border-brand-gold/20 bg-black/10 p-4">
+                          <input
+                            type="checkbox"
+                            checked={settings.homeOffer.enabled}
+                            onChange={(event) => updateSetting("homeOffer", { ...settings.homeOffer, enabled: event.target.checked })}
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-brand-gold"
+                          />
+                          <span>
+                            <span className="block text-xs font-semibold text-brand-cream">Enable homepage offer</span>
+                            <span className="mt-1 block text-[11px] leading-5 text-brand-cream-muted">The offer is hidden until enabled.</span>
+                          </span>
+                        </label>
+                        <div className="grid gap-5 md:grid-cols-2">
+                          <Field label="Small label" fieldPath="settings.homeOffer.eyebrow" value={settings.homeOffer.eyebrow} onChange={(value) => updateSetting("homeOffer", { ...settings.homeOffer, eyebrow: value })} />
+                          <Field label="Offer title" fieldPath="settings.homeOffer.title" value={settings.homeOffer.title} onChange={(value) => updateSetting("homeOffer", { ...settings.homeOffer, title: value })} />
+                          <Field label="Description" fieldPath="settings.homeOffer.description" value={settings.homeOffer.description} onChange={(value) => updateSetting("homeOffer", { ...settings.homeOffer, description: value })} textarea />
+                          <Field label="Image URL or public path" fieldPath="settings.homeOffer.imageUrl" value={settings.homeOffer.imageUrl} onChange={(value) => updateSetting("homeOffer", { ...settings.homeOffer, imageUrl: value })} placeholder="https://example.com/offer.jpg or /offer.jpg" hint="Use a direct image URL or a file in the public folder." />
+                          <Field label="Image alt text" fieldPath="settings.homeOffer.imageAlt" value={settings.homeOffer.imageAlt} onChange={(value) => updateSetting("homeOffer", { ...settings.homeOffer, imageAlt: value })} />
+                        </div>
+                      </div>
                       <ContentEditor label="Homepage extras" path="settings.pages.home" value={settings.pages.home} onChange={(value) => updateSetting("pages", { ...settings.pages, home: value } as SiteSettings["pages"])} />
                       <div className="space-y-5 rounded-xl border border-white/[0.07] bg-black/10 p-5">
                         <div>

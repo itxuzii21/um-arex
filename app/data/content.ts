@@ -44,6 +44,15 @@ export interface PageIntro {
   description: string;
 }
 
+export interface AccessoriesContent {
+  eyebrow: string;
+  title: string;
+  description: string;
+  emptyTitle: string;
+  emptyDescription: string;
+  exploreCollectionLabel: string;
+}
+
 export interface PolicyPageContent extends PageIntro {
   lastUpdatedLabel: string;
   lastUpdatedDate: string;
@@ -242,6 +251,7 @@ export interface SearchContent {
 
 export interface PagesContent {
   home: HomeContent;
+  accessories: AccessoriesContent;
   about: AboutContent;
   faq: FaqContent;
   privacy: PolicyPageContent;
@@ -264,6 +274,7 @@ export interface ShowcaseSettings {
 export interface NavContent {
   home: string;
   collection: string;
+  accessories: string;
   about: string;
   leather: string;
   faq: string;
@@ -427,6 +438,14 @@ export const DEFAULT_PAGES: PagesContent = {
       { id: "timing", question: "How long does delivery take?", answer: "Orders are usually prepared within 24 hours after verification. International transit time depends on the destination and courier and is confirmed with your shipping quote." },
       { id: "care", question: "How should I care for my leather?", answer: "Keep your piece away from prolonged moisture, direct heat, and harsh chemicals. Wipe it gently with a soft dry cloth and allow it to develop its natural character." },
     ],
+  },
+  accessories: {
+    eyebrow: "The UM-AREX Selection",
+    title: "Leather Accessories",
+    description: "Explore considered leather essentials, crafted for everyday use with refined materials and careful finishing.",
+    emptyTitle: "The accessories collection is being prepared",
+    emptyDescription: "Please check back soon for the latest leather accessories.",
+    exploreCollectionLabel: "Explore Wallets & Card Holders",
   },
   about: {
     backLabel: "Back to Collection",
@@ -731,6 +750,7 @@ export const DEFAULT_SHARED: SharedContent = {
   navbar: {
     home: "Home",
     collection: "Collection",
+    accessories: "Accessories",
     about: "About",
     leather: "Watches",
     faq: "FAQ",

@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import ProductCard from "./components/ProductCard";
 import { useStore } from "./data/StoreProvider";
-import { getCategories, productHref } from "./data/catalog";
+import { ACCESSORIES_CATEGORY_NAME, getCategories, productHref } from "./data/catalog";
 import { useCurrency } from "./data/CurrencyProvider";
 import WatchBrandCard from "./components/WatchBrandCard";
 import Reveal from "./components/Reveal";
@@ -77,6 +77,10 @@ function HomeContent() {
   const categories = useMemo(() => getCategories(products), [products]);
 
   const handleCategorySelect = (categoryName: string) => {
+    if (categoryName === ACCESSORIES_CATEGORY_NAME) {
+      router.push("/accessories");
+      return;
+    }
     setSelectedCategory(categoryName);
     setQuery("");
     const targetUrl = categoryName === "Featured" ? "/" : `/?category=${encodeURIComponent(categoryName)}`;
@@ -148,6 +152,31 @@ function HomeContent() {
       <Suspense fallback={null}>
         <SearchParamsHandler setSelectedCategory={setSelectedCategory} categories={categories} />
       </Suspense>
+
+      {settings.homeOffer.enabled && (
+        <section id="homeOffer" style={sectionStyle("homeOffer")} className="relative z-10 px-5 py-5 sm:px-8 md:px-12 md:py-7">
+          <div className={`mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-green-mid/55 shadow-[0_24px_70px_-38px_rgba(0,0,0,0.8)] ${settings.homeOffer.imageUrl ? "md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : ""}`}>
+            {settings.homeOffer.imageUrl && (
+              <div className="relative min-h-56 bg-brand-green-mid md:min-h-72">
+                <Image
+                  src={settings.homeOffer.imageUrl}
+                  alt={settings.homeOffer.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+            <div className="flex flex-col justify-center p-6 sm:p-9 md:p-12">
+              <span className="mb-3 text-[9px] font-bold uppercase tracking-[0.3em] text-brand-gold">{settings.homeOffer.eyebrow}</span>
+              <h2 className="font-serif text-2xl text-brand-cream md:text-4xl">{settings.homeOffer.title}</h2>
+              {settings.homeOffer.description && (
+                <p className="mt-4 max-w-2xl text-sm font-light leading-7 text-brand-cream-muted">{settings.homeOffer.description}</p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section
         id="hero"

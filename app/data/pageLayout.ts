@@ -3,6 +3,7 @@ export const PAGE_LAYOUT_DEFINITIONS = {
     label: "Homepage",
     path: "/",
     sections: [
+      { id: "homeOffer", label: "Top homepage offer", description: "Optional image and message displayed above the hero." },
       { id: "hero", label: "Hero introduction", description: "Main introduction and featured product." },
       { id: "benefits", label: "Benefits", description: "Delivery, quality and service highlights." },
       { id: "categories", label: "Categories", description: "Shop-by-category buttons." },
@@ -23,6 +24,17 @@ export const PAGE_LAYOUT_DEFINITIONS = {
       { id: "sisterBrand", label: "Sister-brand panel" },
       { id: "faqs", label: "FAQ list" },
       { id: "contact", label: "Contact box" },
+    ],
+  },
+  accessories: {
+    label: "Accessories page",
+    path: "/accessories",
+    sections: [
+      { id: "accessories-intro", label: "Page introduction", description: "Accessories heading and introduction." },
+      { id: "accessories-products", label: "Accessories collection", description: "Product cards for leather accessories." },
+    ],
+    cardGroups: [
+      { id: "accessoriesProducts", label: "Product cards" },
     ],
   },
   about: {
@@ -232,12 +244,23 @@ export function normalizePageLayout(page: PageLayoutKey, value: unknown): PageLa
 
 export function normalizePageLayouts(value: unknown): PageLayouts {
   const source = isRecord(value) ? value : {};
-  return Object.fromEntries(
+  const layouts = Object.fromEntries(
     PAGE_LAYOUT_KEYS.map((page) => [
       page,
       normalizePageLayout(page, source[page]),
     ])
   ) as PageLayouts;
+  const savedHomeLayout = isRecord(source.home) ? source.home : {};
+  const savedHomeOrder = Array.isArray(savedHomeLayout.sectionOrder)
+    ? savedHomeLayout.sectionOrder
+    : [];
+  if (!savedHomeOrder.includes("homeOffer")) {
+    layouts.home.sectionOrder = [
+      "homeOffer",
+      ...layouts.home.sectionOrder.filter((id) => id !== "homeOffer"),
+    ];
+  }
+  return layouts;
 }
 
 export const HOME_CARD_SIZE_CLASSES: Record<string, Record<PageCardSize, string>> = {
