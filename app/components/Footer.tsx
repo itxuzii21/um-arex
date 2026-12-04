@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { Phone, ArrowUpRight } from "lucide-react";
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
 import { useStore } from "../data/StoreProvider";
-import { getCategories } from "../data/catalog";
+import { ACCESSORIES_CATEGORY_NAME, getCategories } from "../data/catalog";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -65,7 +65,7 @@ export default function Footer() {
             {categories.map((category) => (
               <li key={category}>
                 <Link
-                  href={`/?category=${encodeURIComponent(category)}#collection`}
+                  href={category === ACCESSORIES_CATEGORY_NAME ? "/accessories" : `/?category=${encodeURIComponent(category)}#collection`}
                   className="transition-colors duration-300 hover:text-brand-gold"
                 >
                   {category}

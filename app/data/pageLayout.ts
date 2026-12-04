@@ -3,6 +3,7 @@ export const PAGE_LAYOUT_DEFINITIONS = {
     label: "Homepage",
     path: "/",
     sections: [
+      { id: "homeOffer", label: "Homepage offer", description: "Optional promotional image and description shown at the top of the homepage." },
       { id: "hero", label: "Hero introduction", description: "Main introduction and featured product." },
       { id: "benefits", label: "Benefits", description: "Delivery, quality and service highlights." },
       { id: "categories", label: "Categories", description: "Shop-by-category buttons." },
@@ -147,6 +148,17 @@ export const PAGE_LAYOUT_DEFINITIONS = {
       { id: "watchRelated", label: "Related product cards" },
     ],
   },
+  accessories: {
+    label: "Accessories page",
+    path: "/accessories",
+    sections: [
+      { id: "accessories-intro", label: "Page introduction", description: "Accessories collection heading and introduction." },
+      { id: "accessories-products", label: "Accessories collection", description: "Products assigned to the Accessories category." },
+    ],
+    cardGroups: [
+      { id: "accessoriesProducts", label: "Accessories product cards" },
+    ],
+  },
   notFound: {
     label: "Not found page",
     path: "/404",
@@ -213,6 +225,10 @@ export function normalizePageLayout(page: PageLayoutKey, value: unknown): PageLa
     ...uniqueOrder,
     ...validSections.filter((id) => !uniqueOrder.includes(id)),
   ];
+  if (page === "home" && !uniqueOrder.includes("homeOffer")) {
+    sectionOrder.splice(sectionOrder.indexOf("homeOffer"), 1);
+    sectionOrder.unshift("homeOffer");
+  }
   const validGroups = definition.cardGroups.map((group) => group.id);
   const savedSizes = isRecord(source.cardSizes) ? source.cardSizes : {};
   const cardSizes = Object.fromEntries(

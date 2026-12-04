@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, Search, ArrowUpRight } from "lucide-react";
 import { FaFacebook, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
 import { useStore } from "../data/StoreProvider";
-import { getCategories } from "../data/catalog";
+import { ACCESSORIES_CATEGORY_NAME, getCategories } from "../data/catalog";
 import SearchOverlay from "./SearchOverlay";
 import CurrencySelector from "./CurrencySelector";
 
@@ -88,6 +88,10 @@ export default function Navbar() {
             </Link>
             <Link href="/#collection" className={navLink}>
               {nav.collection}
+              <span className={underline} />
+            </Link>
+            <Link href="/accessories" className={navLink}>
+              Accessories
               <span className={underline} />
             </Link>
             <Link href="/about" className={navLink}>
@@ -176,6 +180,7 @@ export default function Navbar() {
               {[
                 { label: nav.home, href: "/" },
                 { label: nav.collection, href: "/#collection" },
+                { label: "Accessories", href: "/accessories" },
                 { label: nav.mobileAbout, href: "/about" },
                 { label: nav.faq, href: "/faq" },
                 { label: nav.trackOrder, href: "/track-order" },
@@ -197,7 +202,7 @@ export default function Navbar() {
                   {categories.map((cat) => (
                     <Link
                       key={cat.name}
-                      href={`/?category=${encodeURIComponent(cat.name)}#collection`}
+                      href={cat.name === ACCESSORIES_CATEGORY_NAME ? "/accessories" : `/?category=${encodeURIComponent(cat.name)}#collection`}
                       onClick={() => setIsMenuOpen(false)}
                       className="rounded-full border border-brand-gold/20 bg-brand-green-mid/40 px-4 py-1.5 text-[10px] uppercase tracking-wider text-brand-cream-muted transition-all hover:border-brand-gold hover:text-brand-gold"
                     >

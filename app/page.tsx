@@ -17,10 +17,11 @@ import {
   Gem,
   Award,
   Clock,
+  Package,
 } from "lucide-react";
 import ProductCard from "./components/ProductCard";
 import { useStore } from "./data/StoreProvider";
-import { getCategories, productHref } from "./data/catalog";
+import { ACCESSORIES_CATEGORY_NAME, getCategories, productHref } from "./data/catalog";
 import { useCurrency } from "./data/CurrencyProvider";
 import LeatherBrandCard from "./components/LeatherBrandCard";
 import Reveal from "./components/Reveal";
@@ -77,6 +78,10 @@ function HomeContent() {
   const categories = useMemo(() => getCategories(products), [products]);
 
   const handleCategorySelect = (categoryName: string) => {
+    if (categoryName === ACCESSORIES_CATEGORY_NAME) {
+      router.push("/accessories");
+      return;
+    }
     setSelectedCategory(categoryName);
     setQuery("");
     const targetUrl = categoryName === "Featured" ? "/" : `/?category=${encodeURIComponent(categoryName)}`;
@@ -148,6 +153,31 @@ function HomeContent() {
       <Suspense fallback={null}>
         <SearchParamsHandler setSelectedCategory={setSelectedCategory} categories={categories} />
       </Suspense>
+
+      {settings.homeOffer.enabled && (
+        <section id="homeOffer" style={sectionStyle("homeOffer")} className="relative z-10 px-5 py-5 sm:px-8 md:px-12 md:py-7">
+          <div className={`mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-green-mid/55 shadow-[0_24px_70px_-38px_rgba(0,0,0,0.8)] ${settings.homeOffer.imageUrl ? "md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : ""}`}>
+            {settings.homeOffer.imageUrl && (
+              <div className="relative min-h-56 bg-brand-green-mid md:min-h-72">
+                <Image
+                  src={settings.homeOffer.imageUrl}
+                  alt={settings.homeOffer.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
+            <div className="flex flex-col justify-center p-6 sm:p-9 md:p-12">
+              <span className="mb-3 text-[9px] font-bold uppercase tracking-[0.3em] text-brand-gold">{settings.homeOffer.eyebrow}</span>
+              <h2 className="font-serif text-2xl text-brand-cream md:text-4xl">{settings.homeOffer.title}</h2>
+              {settings.homeOffer.description && (
+                <p className="mt-4 max-w-2xl text-sm font-light leading-7 text-brand-cream-muted">{settings.homeOffer.description}</p>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section
         id="hero"
@@ -380,8 +410,14 @@ function HomeContent() {
             {categories.map((category) => (
               <button type="button" key={category.name} onClick={() => handleCategorySelect(category.name)} className={`group flex shrink-0 snap-center items-center rounded-2xl border text-left transition-all duration-300 ${HOME_CARD_SIZE_CLASSES.categories[layout.cardSizes.categories]} ${selectedCategory === category.name ? "border-brand-gold/60 bg-brand-gold/[0.09]" : "border-white/10 bg-white/[0.025] hover:border-brand-gold/35 hover:bg-white/[0.045]"}`}>
                 <span className={`relative ${HOME_CATEGORY_ICON_SIZE_CLASSES[layout.cardSizes.categories]} overflow-hidden rounded-xl border bg-brand-green-mid ${selectedCategory === category.name ? "border-brand-gold/40" : "border-white/10"}`}>
-                  <Image src={category.image} alt={category.name} fill sizes="56px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <span className="absolute inset-0 bg-brand-green-dark/15 transition-colors group-hover:bg-transparent" />
+                  {category.image ? (
+                    <>
+                      <Image src={category.image} alt={category.name} fill sizes="56px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                      <span className="absolute inset-0 bg-brand-green-dark/15 transition-colors group-hover:bg-transparent" />
+                    </>
+                  ) : (
+                    <span className="flex h-full items-center justify-center text-brand-gold"><Package size={20} /></span>
+                  )}
                 </span>
                 <span>
                   <span className={`block text-[10px] font-bold uppercase tracking-[0.16em] ${selectedCategory === category.name ? "text-brand-gold-light" : "text-brand-cream-muted group-hover:text-brand-gold"}`}>{category.name}</span>

@@ -19,11 +19,12 @@ import {
 } from "../data/StoreProvider";
 import { supabase, isSupabaseConfigured, ADMIN_ACCOUNT_EMAIL } from "@/lib/supabase";
 
-type Tab = "products" | "pageLayouts" | "shared" | "pages" | "trackOrder" | "commerce" | "hero" | "navbar" | "story" | "banner" | "specs" | "contact" | "footer" | "social" | "security";
+type Tab = "products" | "pageLayouts" | "shared" | "pages" | "trackOrder" | "commerce" | "hero" | "navbar" | "story" | "banner" | "offer" | "specs" | "contact" | "footer" | "social" | "security";
 type SaveStatus = "idle" | "saving" | "saved" | "error" | "local";
 type Notice = { type: "success" | "error" | "info"; text: string } | null;
 const PAGE_LABELS = {
   home: "Homepage extras",
+  accessories: "Accessories page",
   about: "About page",
   faq: "FAQ page",
   privacy: "Privacy policy",
@@ -50,6 +51,7 @@ const navigation: { label: string; tabs: { key: Tab; label: string; icon: typeof
       { key: "hero", label: "Hero section", icon: ImageIcon },
       { key: "story", label: "Brand story", icon: BookOpenText },
       { key: "banner", label: "Promotional banner", icon: Megaphone },
+      { key: "offer", label: "Homepage offer", icon: Megaphone },
       { key: "specs", label: "Specifications", icon: Settings2 },
       { key: "contact", label: "Contact section", icon: ContactRound },
       { key: "footer", label: "Footer", icon: FileText },
@@ -79,6 +81,7 @@ const pageMeta: Record<Tab, { eyebrow: string; title: string; description: strin
   hero: { eyebrow: "Website content", title: "Hero section", description: "Control the first impression visitors see when they enter your store." },
   story: { eyebrow: "Website content", title: "Brand story", description: "Share your heritage, philosophy and quality standards with customers." },
   banner: { eyebrow: "Website content", title: "Promotional banner", description: "Highlight a collection, offer or featured message in the cinematic banner." },
+  offer: { eyebrow: "Website content", title: "Homepage offer", description: "Show or hide a promotional image and description near the top of the homepage." },
   specs: { eyebrow: "Website content", title: "Technical specifications", description: "Present the materials and engineering behind your collection." },
   contact: { eyebrow: "Website content", title: "Contact section", description: "Update the invitation and call to action for customer enquiries." },
   footer: { eyebrow: "Website content", title: "Footer content", description: "Manage your brand description, copyright and credit information." },
@@ -133,6 +136,7 @@ function topLevelSearchLocation(key: string): SearchLocation | null {
   if (key.startsWith("hero")) return { tab: "hero", section: "Hero section" };
   if (key.startsWith("story")) return { tab: "story", section: "Brand story" };
   if (key.startsWith("banner")) return { tab: "banner", section: "Promotional banner" };
+  if (key.startsWith("homeOffer")) return { tab: "offer", section: "Homepage offer" };
   if (key.startsWith("spec")) return { tab: "specs", section: "Technical specifications" };
   if (key.startsWith("contact")) return { tab: "contact", section: "Contact section" };
   if (key.startsWith("footer")) return { tab: "footer", section: "Footer content" };
@@ -947,6 +951,13 @@ export default function AdminPage() {
                         </div>
                       </div>
                     </div>
+                  ) : selectedPage === "accessories" ? (
+                    <ContentEditor
+                      label="Accessories page content"
+                      path="settings.pages.accessories"
+                      value={settings.pages.accessories}
+                      onChange={(value) => updateSetting("pages", { ...settings.pages, accessories: value as SiteSettings["pages"]["accessories"] })}
+                    />
                   ) : selectedPage === "leather" ? (
                     <div className="space-y-7">
                       <ContentEditor
@@ -1035,6 +1046,25 @@ export default function AdminPage() {
                   <Field label="Description" fieldPath="settings.bannerDescription" value={settings.bannerDescription} onChange={(v) => updateSetting("bannerDescription", v)} textarea />
                   <Field label="Call to action text" fieldPath="settings.bannerCtaText" value={settings.bannerCtaText} onChange={(v) => updateSetting("bannerCtaText", v)} />
                   <Field label="Background image path" fieldPath="settings.bannerImage" value={settings.bannerImage} onChange={(v) => updateSetting("bannerImage", v)} />
+                </div>
+              )}
+
+              {activeTab === "offer" && (
+                <div className="space-y-6">
+                  <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/[0.06] bg-black/10 p-4 text-xs text-[#b6c4bc]">
+                    <input
+                      type="checkbox"
+                      checked={settings.homeOffer.enabled}
+                      onChange={(event) => updateSetting("homeOffer", { ...settings.homeOffer, enabled: event.target.checked })}
+                      className="h-4 w-4 accent-brand-gold"
+                    />
+                    Show homepage offer section
+                  </label>
+                  <Field label="Eyebrow" fieldPath="settings.homeOffer.eyebrow" value={settings.homeOffer.eyebrow} onChange={(v) => updateSetting("homeOffer", { ...settings.homeOffer, eyebrow: v })} />
+                  <Field label="Title" fieldPath="settings.homeOffer.title" value={settings.homeOffer.title} onChange={(v) => updateSetting("homeOffer", { ...settings.homeOffer, title: v })} />
+                  <Field label="Short description" fieldPath="settings.homeOffer.description" value={settings.homeOffer.description} onChange={(v) => updateSetting("homeOffer", { ...settings.homeOffer, description: v })} textarea />
+                  <Field label="Image URL or public path" fieldPath="settings.homeOffer.imageUrl" value={settings.homeOffer.imageUrl} onChange={(v) => updateSetting("homeOffer", { ...settings.homeOffer, imageUrl: v })} placeholder="https://… or /offers/…" hint="Use a direct public image URL or a file stored in the public folder." />
+                  <Field label="Image alt text" fieldPath="settings.homeOffer.imageAlt" value={settings.homeOffer.imageAlt} onChange={(v) => updateSetting("homeOffer", { ...settings.homeOffer, imageAlt: v })} />
                 </div>
               )}
 

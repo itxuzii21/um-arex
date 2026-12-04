@@ -12,9 +12,19 @@ import {
   type PageLayouts,
 } from "./pageLayout";
 
+export interface HomeOfferSettings {
+  enabled: boolean;
+  eyebrow: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
 export interface SiteSettings {
   // Navbar
   bannerText: string;
+  homeOffer: HomeOfferSettings;
   // Hero Section
   heroTagline: string;
   heroTitle1: string;
@@ -83,6 +93,14 @@ export interface SiteSettings {
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   // Navbar
   bannerText: "Worldwide delivery • Shipping charge confirmed before payment • Dispatch within 24 hours",
+  homeOffer: {
+    enabled: false,
+    eyebrow: "A special offer",
+    title: "A little something extra",
+    description: "Discover a featured offer from UM-AREX.",
+    imageUrl: "",
+    imageAlt: "UM-AREX featured offer",
+  },
   // Hero Section
   heroTagline: "The Art of Modern Horology",
   heroTitle1: "WHERE TIME",
