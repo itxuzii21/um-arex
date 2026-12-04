@@ -2,6 +2,10 @@
 const http = require("http");
 const path = require("path");
 const { spawn } = require("child_process");
+const { loadEnvConfig } = require("@next/env");
+const { handler: adminContentHandler } = require("../netlify/functions/admin-content");
+
+loadEnvConfig(path.resolve(__dirname, ".."));
 
 const args = process.argv.slice(2);
 const readArg = (name, fallback) => {
@@ -13,7 +17,6 @@ const hostname = readArg("--hostname", "127.0.0.1");
 const port = Number(readArg("--port", "3100"));
 const nextPort = Number(process.env.NEXT_DEV_PORT || port + 1);
 const upstreamHost = hostname === "0.0.0.0" ? "127.0.0.1" : hostname;
-const saveFunctionUrl = "https://leather.um-arex.store/.netlify/functions/admin-content";
 const nextBin = path.join(__dirname, "..", "node_modules", "next", "dist", "bin", "next");
 
 const nextProcess = spawn(
@@ -65,25 +68,18 @@ async function saveContent(request, response) {
   }
 
   try {
-    const result = await fetch(saveFunctionUrl, {
-      method: "POST",
-      headers: {
-        Authorization: authorization,
-        "Content-Type": "application/json",
-      },
-      body: Buffer.concat(chunks),
-      cache: "no-store",
+    const result = await adminContentHandler({
+      httpMethod: request.method,
+      headers: request.headers,
+      body: Buffer.concat(chunks).toString("utf8"),
     });
-    const body = await result.text();
-    response.writeHead(result.status, {
-      "Content-Type": "application/json",
-      "Cache-Control": "no-store",
-    });
-    response.end(body);
-  } catch {
+    response.writeHead(result.statusCode, result.headers);
+    response.end(result.body);
+  } catch (error) {
+    console.error("Local admin content request failed:", error);
     sendJson(response, 502, {
       success: false,
-      error: "Could not reach the protected save service. Check your connection and try again.",
+      error: "Could not reach Supabase to save the content. Check the database configuration and try again.",
     });
   }
 }
